@@ -1,0 +1,21 @@
+node_modules/
+.next/
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+
+# Convex generated
+convex/_generated/
+
+# OAuth tokens (contain secrets)
+hermes/auth/*.json
+
+# pm2 logs
+logs/
+
+# OS
+.DS_Store
+
+# Docker
+hermes-data/

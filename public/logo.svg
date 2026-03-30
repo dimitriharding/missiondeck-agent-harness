@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowStrong" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background: rounded square, zinc-900 -->
+  <rect width="512" height="512" rx="96" fill="#18181b"/>
+
+  <!-- Subtle outer faint ring -->
+  <circle cx="256" cy="256" r="224" stroke="#38bdf8" stroke-width="2" opacity="0.15"/>
+
+  <!-- Main targeting ring -->
+  <circle cx="256" cy="256" r="180" stroke="#38bdf8" stroke-width="14" opacity="0.9" filter="url(#glow)"/>
+
+  <!-- Inner lock ring -->
+  <circle cx="256" cy="256" r="72" stroke="#38bdf8" stroke-width="8" opacity="0.55"/>
+
+  <!-- Crosshair arms (gap between inner r=72+16=88 and outer r=180-10=170) -->
+  <!-- North arm: from y=168 up to y=86 (256-170) -->
+  <line x1="256" y1="86" x2="256" y2="168" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- South arm -->
+  <line x1="256" y1="344" x2="256" y2="426" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- West arm -->
+  <line x1="86" y1="256" x2="168" y2="256" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- East arm -->
+  <line x1="344" y1="256" x2="426" y2="256" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
+
+  <!-- Center dot -->
+  <circle cx="256" cy="256" r="20" fill="#38bdf8" filter="url(#glowStrong)"/>
+
+  <!-- HUD corner brackets (inset from rounded-rect corners) -->
+  <!-- Top-left -->
+  <path d="M 82 130 L 82 82 L 130 82" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.65"/>
+  <!-- Top-right -->
+  <path d="M 382 82 L 430 82 L 430 130" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.65"/>
+  <!-- Bottom-left -->
+  <path d="M 82 382 L 82 430 L 130 430" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.65"/>
+  <!-- Bottom-right -->
+  <path d="M 382 430 L 430 430 L 430 382" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.65"/>
+
+  <!-- Small tick marks at 12/3/6/9 o'clock positions on main ring (outside ring) -->
+  <!-- Top tick -->
+  <line x1="256" y1="62" x2="256" y2="76" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+  <!-- Bottom tick -->
+  <line x1="256" y1="436" x2="256" y2="450" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+  <!-- Left tick -->
+  <line x1="62" y1="256" x2="76" y2="256" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+  <!-- Right tick -->
+  <line x1="436" y1="256" x2="450" y2="256" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+</svg>

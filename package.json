@@ -1,0 +1,45 @@
+{
+  "name": "missiondeck-agent-harness",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npx convex dev\" \"next dev -p 3100\"",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "setup": "bash scripts/setup.sh",
+    "setup:hermes": "bash scripts/setup-hermes.sh",
+    "setup:cloud": "bash scripts/deploy-cloud.sh",
+    "seed": "npx convex run seed:seedDemo",
+    "deploy": "npx convex deploy --cmd 'npm run build'",
+    "daemon:start": "npm run build && pm2 start ecosystem.config.cjs",
+    "daemon:stop": "pm2 stop all",
+    "daemon:logs": "pm2 logs",
+    "daemon:status": "pm2 status",
+    "app": "concurrently \"npx convex dev\" \"next dev -p 3100\" \"npx broz http://localhost:3100 --title MissionDeck\"",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
+    "convex": "^1.28.3",
+    "elysia": "^1.4.28",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^3.8.1",
+    "streamdown": "^2.5.0",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

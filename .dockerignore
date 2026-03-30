@@ -1,0 +1,7 @@
+node_modules
+.next
+.git
+hermes/auth/*.json
+.env
+.env.local
+.DS_Store

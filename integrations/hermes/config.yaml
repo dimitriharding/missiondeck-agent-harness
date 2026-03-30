@@ -1,0 +1,8 @@
+name: missiondeck
+description: Connect to MissionDeck dashboard for task management and activity logging
+version: 1.0.0
+author: MissionDeck
+requires:
+  env:
+    - MISSIONDECK_URL
+    - MISSIONDECK_API_KEY

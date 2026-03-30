@@ -1,0 +1,29 @@
+# Hermes webhook platform config — mounted into ~/.hermes/config.yaml overlay
+# This enables the webhook endpoint so MissionDeck can push chat messages to Hermes instantly.
+platforms:
+  webhook:
+    enabled: true
+    extra:
+      host: "0.0.0.0"
+      port: 8644
+      secret: "INSECURE_NO_AUTH"
+      routes:
+        chat:
+          secret: "INSECURE_NO_AUTH"
+          prompt: |
+            A user sent you a message on the MissionDeck web dashboard.
+
+            Agent: {{agent}}
+            Message: {{message}}
+            Conversation ID: {{conversationId}}
+
+            Respond to this message. After generating your response, save it to MissionDeck by running:
+
+            curl -s -X POST "$MISSIONDECK_URL/chat/messages" \
+              -H "Authorization: Bearer $MISSIONDECK_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d '{"agent":"{{agent}}","role":"assistant","body":"YOUR_RESPONSE_HERE","conversationId":"{{conversationId}}"}'
+
+            Replace YOUR_RESPONSE_HERE with your actual response text (properly escaped for JSON).
+          skills:
+            - missiondeck
